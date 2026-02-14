@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- LUXURY FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<title>For Anijar 💗</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+text-align:center;
+font-family:'Cormorant Garamond',serif;
+overflow:hidden;
+}
+
+/* VIDEO BG */
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.overlay{position:fixed;inset:0;background:linear-gradient(#000000aa,#140010dd);z-index:-2}
+
+/* QUOTE SCREEN */
+#quote{
+position:fixed;inset:0;background:black;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+z-index:30;
+font-size:28px;
+padding:30px;
+font-family:'Dancing Script',cursive;
+}
+
+/* GIFT BOX */
+#gift{
+display:none;
+font-size:90px;
+cursor:pointer;
+animation:floatgift 2s infinite alternate;
+}
+@keyframes floatgift{to{transform:translateY(-10px)}}
+
+/* PARTICLE CANVAS */
+canvas{position:fixed;inset:0;pointer-events:none}
+
+/* GLOW NAME */
+.glow{
+font-size:42px;
+font-family:'Dancing Script',cursive;
+background:linear-gradient(90deg,#ffd6ec,#ff7ac8,#ffd6ec);
+-webkit-background-clip:text;
+color:transparent;
+animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:400px}}
+
+/* HEART FLOAT */
+.heart{position:fixed;bottom:-20px;animation:float 8s linear forwards}
+@keyframes float{to{transform:translateY(-120vh)}}
+
+/* TEXT */
+#typing{padding:20px;font-size:22px;max-width:700px;margin:auto;min-height:150px}
+
+/* BUTTON */
+.btn{padding:12px 24px;border:none;border-radius:30px;background:#ff7ac8;color:white;margin:10px;font-size:16px}
+
+/* CAKE */
+.cake{font-size:95px;cursor:pointer;margin-top:10px}
+
+/* SECRET */
+#secret{display:none;position:fixed;inset:0;background:#000000f2;padding:40px 20px;z-index:25}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+<source src="video.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- QUOTE INTRO -->
+<div id="quote">
+<div>“Sometimes the smallest surprise holds the biggest feelings…”</div>
+<br>
+<button class="btn" onclick="showGift()">Continue</button>
+</div>
+
+<!-- GIFT -->
+<div id="gift" onclick="start()">🎁</div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="p"></canvas>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<h2 class="glow">Shonamoni wishing Anijar 💗</h2>
+<div id="typing"></div>
+
+<div class="cake" onclick="celebrate()">🎂</div>
+<p>Tap cake</p>
+
+<button class="btn" onclick="unlock()">Secret</button>
+
+<div id="secret">
+<h2 style="font-family:'Dancing Script',cursive;font-size:34px">💌 From my heart…</h2>
+<p style="max-width:650px;margin:auto;font-size:22px">
+You became special in the most unexpected way —
+softly,
+naturally,
+and beautifully.
+
+Your happiness matters more than I ever say,
+and your presence makes ordinary days feel brighter.
+
+I hope life always keeps you safe,
+successful,
+and surrounded with warmth.
+
+<b>Loads of love, sweetheart 💗</b>
+</p>
+<br>
+<button class="btn" onclick="secret.style.display='none'">Close</button>
+</div>
+
+<script>
+
+/* SHOW GIFT */
+function showGift(){
+quote.style.display="none";
+gift.style.display="block";
+}
+
+/* PARTICLE NAME */
+const canvas=document.getElementById("p");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth; canvas.height=innerHeight;
+
+let particles=[];
+let off=document.createElement("canvas");
+let octx=off.getContext("2d");
+off.width=800; off.height=200;
+octx.font="bold 100px Arial";
+octx.fillText("ANIJAR 💗",50,130);
+let data=octx.getImageData(0,0,800,200).data;
+
+for(let y=0;y<200;y+=4){
+for(let x=0;x<800;x+=4){
+if(data[(y*800+x)*4+3]>128){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,tx:x+canvas.width/2-400,ty:y+canvas.height/2-100});
+}}}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.x+=(p.tx-p.x)*0.05;
+p.y+=(p.ty-p.y)*0.05;
+ctx.fillStyle="#ff7ac8";
+ctx.fillRect(p.x,p.y,2,2);
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* START SITE */
+function start(){
+gift.style.display="none";
+music.play().catch(()=>{});
+hearts();
+typing();
+}
+
+/* HEARTS */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(16+Math.random()*26)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+}
+
+/* TYPING LETTER */
+let msg=`Some people arrive quietly…
+yet become deeply important.
+
+Your presence brings comfort,
+your smile brings warmth,
+and your happiness truly matters.
+
+Today is simply about celebrating you,
+and the joy you bring into this world. 💫`;
+
+let i=0;
+function typing(){
+if(i<msg.length){
+typing.innerHTML+=msg[i++];
+setTimeout(typing,35);
+}
+}
+
+/* CONFETTI */
+function celebrate(){
+for(let i=0;i<70;i++){
+let d=document.createElement("div");
+d.style.position="fixed";
+d.style.top="-10px";
+d.style.left=Math.random()*100+"vw";
+d.style.width="8px";d.style.height="12px";
+d.style.background=`hsl(${Math.random()*360},100%,70%)`;
+d.style.animation="fall 4s linear forwards";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),4000);
+}
+}
+
+/* PASSWORD */
+function unlock(){
+let p=prompt("Enter password:");
+if(p==="shonamoni") secret.style.display="block";
+}
+
+/* TOUCH SPARKLES */
+document.addEventListener("touchstart",spark);
+document.addEventListener("click",spark);
+function spark(e){
+for(let i=0;i<12;i++){
+let s=document.createElement("div");
+s.style.position="fixed";
+s.style.left=(e.clientX||e.touches[0].clientX)+"px";
+s.style.top=(e.clientY||e.touches[0].clientY)+"px";
+s.style.width="4px";s.style.height="4px";
+s.style.background="white";
+s.style.borderRadius="50%";
+s.style.transition="1s";
+document.body.appendChild(s);
+setTimeout(()=>{s.style.transform=`translate(${Math.random()*80-40}px,${Math.random()*80-40}px)`;s.style.opacity=0;},10);
+setTimeout(()=>s.remove(),1000);
+}
+}
+
+</script>
+
+</body>
+</html>
